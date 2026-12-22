@@ -30,6 +30,18 @@
   unicode-range: U+2303, U+2304, U+269B;
 }
 
+/* The design pairs every hover state with keyboard focus. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &:focus-visible {
+    @slot;
+  }
+}
+
 @theme {
   --breakpoint-*: initial;
   --breakpoint-tab: 700px;
@@ -113,6 +125,31 @@
   .enter {
     animation: enter var(--enter-duration, 340ms) ease-out var(--enter-delay, 0ms) backwards;
   }
+  /* Page headings, and the Home hero message with its smaller phone movement */
+  .enter-heading {
+    --enter-delay: 80ms;
+    --enter-duration: 480ms;
+    --enter-opacity: 0.2;
+    --enter-y: 14px;
+  }
+  .enter-hero {
+    --enter-delay: 100ms;
+    --enter-duration: 520ms;
+    --enter-opacity: 0.12;
+    --enter-y: 17px;
+    @variant tab {
+      --enter-y: 24px;
+    }
+  }
+  .enter-editor {
+    --enter-delay: 350ms;
+    --enter-duration: 700ms;
+    --enter-opacity: 0.06;
+    --enter-y: 18px;
+    @variant tab {
+      --enter-y: 28px;
+    }
+  }
   .reveal {
     transition: opacity 260ms ease-out, transform 260ms ease-out;
   }
@@ -122,7 +159,20 @@
   }
 }
 
+/* Page to page dissolve */
+::view-transition-group(.dissolve),
+::view-transition-old(.dissolve),
+::view-transition-new(.dissolve) {
+  animation-duration: 220ms;
+  animation-timing-function: ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -133,6 +183,10 @@
   .reveal-pending {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .stack-menu,
+  .stack-menu * {
     transition: none;
   }
 }

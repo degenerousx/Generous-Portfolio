@@ -33,7 +33,7 @@ export default function Contact() {
             <span className="size-[7px] rounded-full bg-mint" />
             AVAILABLE FOR PROJECTS
           </p>
-          <h1 className="display text-[44px]/[46px] tab:text-[59px]/[61px] desk:text-[73px]/[76px]">
+          <h1 className="enter enter-heading display text-[44px]/[46px] tab:text-[59px]/[61px] desk:text-[73px]/[76px]">
             Have a Project in Mind? Let&apos;s Build It.
           </h1>
           <p className="text-[16px]/[24px] text-muted tab:text-[18px]/[27px]">

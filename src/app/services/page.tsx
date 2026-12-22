@@ -67,7 +67,7 @@ export default function Services() {
             top="top-[29px] tab:top-[46px]"
           />
           <Label>{"SERVICES  /  WHAT I DO"}</Label>
-          <h1 className="display text-[45px]/[47px] tab:text-[61px]/[63px] desk:text-[76px]/[79px]">What I Can Build For You.</h1>
+          <h1 className="enter enter-heading display text-[45px]/[47px] tab:text-[61px]/[63px] desk:text-[76px]/[79px]">What I Can Build For You.</h1>
           <p className="text-[16px]/[24px] text-muted tab:text-[18px]/[27px]">
             I design and develop websites, applications, and custom software around what your business and customers actually need.
           </p>

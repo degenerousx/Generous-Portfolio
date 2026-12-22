@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { HomeFooter } from "@/components/footers";
 import { Header } from "@/components/header";
 import { Reveal } from "@/components/reveal";
@@ -95,8 +95,7 @@ export default function Home() {
         <section className="wrap flex flex-col gap-[18px] py-[26px] tab:gap-[26px] tab:py-[37px] desk:py-[44px]">
           <div className="flex flex-col gap-[21px] tab:gap-[26px] desk:flex-row desk:items-center desk:gap-[33px]">
             <div
-              className="enter flex min-w-0 flex-1 flex-col items-start gap-[15px] tab:gap-[19px]"
-              style={{ "--enter-delay": "100ms", "--enter-duration": "520ms", "--enter-opacity": 0.12, "--enter-y": "24px" } as CSSProperties}
+              className="enter enter-hero flex min-w-0 flex-1 flex-col items-start gap-[15px] tab:gap-[19px]"
             >
               <p className="code flex items-center gap-[8px] rounded-[40px] border border-[#2b4e3a] bg-[#172922] px-[11px] py-[6px] text-[11px]/[15px] tracking-[0.03em] text-mint">
                 <span aria-hidden className="text-[10px]/[14px]">

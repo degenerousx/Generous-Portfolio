@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { NextStep, PageFooter } from "@/components/footers";
 import { Header } from "@/components/header";
 import { Icon, Label, Rule } from "@/components/ui";
@@ -77,10 +77,7 @@ export default function About() {
           <div className="flex flex-col gap-[23px] desk:flex-row desk:items-start desk:gap-[45px]">
             <div className="flex min-w-0 flex-1 flex-col gap-[17px]">
               <Label>{"ABOUT ME  /  01"}</Label>
-              <h1
-                className="enter display text-[44px]/[46px] tab:text-[60px]/[62px] desk:text-[70px]/[73px]"
-                style={{ "--enter-delay": "80ms", "--enter-duration": "480ms", "--enter-opacity": 0.2, "--enter-y": "14px" } as CSSProperties}
-              >
+              <h1 className="enter enter-heading display text-[44px]/[46px] tab:text-[60px]/[62px] desk:text-[70px]/[73px]">
                 Building Digital Solutions That Make a Difference.
               </h1>
               <p className="text-[16px]/[24px] text-muted tab:text-[18px]/[27px]">

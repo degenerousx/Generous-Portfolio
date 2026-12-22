@@ -2,13 +2,7 @@ import type { CSSProperties } from "react";
 import { StackPreview } from "./stack-preview";
 import { Icon } from "./ui";
 
-const enter = (delay: number, duration = 340, opacity = 0.16, y = 7) =>
-  ({
-    "--enter-delay": `${delay}ms`,
-    "--enter-duration": `${duration}ms`,
-    "--enter-opacity": opacity,
-    "--enter-y": `${y}px`,
-  }) as CSSProperties;
+const enter = (delay: number) => ({ "--enter-delay": `${delay}ms` }) as CSSProperties;
 
 const code = [
   ["01   // From idea to interface", "text-muted"],
@@ -61,8 +55,7 @@ export function Workspace() {
 
       {/* Editor window */}
       <div
-        className="enter code absolute top-[126px] right-[19px] left-[17px] flex flex-col gap-[10px] rounded-[12px] border border-[#50436e] bg-[#13101f] px-[13px] py-[12px] text-[10px]/[14px] tracking-[0.03em] tab:top-[152px] tab:right-[59px] tab:left-[59px] tab:gap-[14px] tab:px-[19px] tab:py-[16px] tab:text-[13px]/[18px] desk:top-[153px] desk:right-auto desk:left-[40px] desk:w-[443px]"
-        style={enter(350, 700, 0.06, 28)}
+        className="enter enter-editor code absolute top-[126px] right-[19px] left-[17px] flex flex-col gap-[10px] rounded-[12px] border border-[#50436e] bg-[#13101f] px-[13px] py-[12px] text-[10px]/[14px] tracking-[0.03em] tab:top-[152px] tab:right-[59px] tab:left-[59px] tab:gap-[14px] tab:px-[19px] tab:py-[16px] tab:text-[13px]/[18px] desk:top-[153px] desk:right-auto desk:left-[40px] desk:w-[443px]"
       >
         <div className="flex items-center justify-between">
           <span aria-hidden className="text-[8px]/[11px] text-signal tab:text-[10px]/[14px]">
@@ -94,7 +87,7 @@ export function Workspace() {
 
       <p
         aria-hidden
-        className="enter code absolute top-[89px] left-[174px] text-[16px]/[22px] text-signal opacity-63 tab:top-[359px] tab:left-[460px] tab:text-[22px]/[31px] desk:top-[411px] desk:left-[325px]"
+        className="enter code absolute top-[89px] left-[174px] text-[16px]/[22px] text-signal opacity-52 tab:opacity-63 tab:top-[359px] tab:left-[460px] tab:text-[22px]/[31px] desk:top-[411px] desk:left-[325px]"
         style={enter(190)}
       >
         <span className="max-[359px]:hidden tab:hidden">{"< />"}</span>

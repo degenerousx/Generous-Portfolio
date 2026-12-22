@@ -128,7 +128,7 @@ export default function Generous9ja() {
             <LiveTag />
           </div>
           <Mono>01 / FEATURED CASE STUDY</Mono>
-          <h1 className="display text-[43px]/[46px] tracking-[-0.03em] tab:text-[61px]/[66px] desk:text-[79px]/[85px]">Generous9ja</h1>
+          <h1 className="enter enter-heading display text-[43px]/[46px] tracking-[-0.03em] tab:text-[61px]/[66px] desk:text-[79px]/[85px]">Generous9ja</h1>
           <p className="display text-[23px]/[25px] tracking-[-0.03em] tab:text-[34px]/[37px]">
             Building opportunities by connecting skills to customers.
           </p>

@@ -32,7 +32,7 @@ export function ProjectsGallery() {
           top="top-[25px] tab:top-[44px]"
         />
         <Mono>03 / PROJECT INDEX</Mono>
-        <h1 className="display text-[44px]/[48px] tracking-[-0.03em] tab:text-[62px]/[67px] desk:text-[76px]/[82px]">
+        <h1 className="enter enter-heading display text-[44px]/[48px] tracking-[-0.03em] tab:text-[62px]/[67px] desk:text-[76px]/[82px]">
           Projects I&apos;ve Worked On.
         </h1>
         <p className="text-[15px]/[22px] text-muted tab:text-[18px]/[27px]">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { PageDissolve, SectionScroll } from "@/components/motion";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -30,7 +31,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        {children}
+        <PageDissolve>{children}</PageDissolve>
+        <SectionScroll />
       </body>
     </html>
   );

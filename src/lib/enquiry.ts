@@ -54,28 +54,32 @@ const labels = {
   description: "Project description",
 };
 
-/** Emails the enquiry to `to` through FormSubmit. Returns true only when FormSubmit confirms it. */
-export async function sendEnquiry(to: string, enquiry: Enquiry, trap: string) {
-  const details = Object.fromEntries(
-    fields.filter((field) => field !== "email").map((field) => [labels[field], enquiry[field] || "Not given"]),
-  );
+export type SendResult = "sent" | "failed" | "unconfirmed";
+
+/** Emails the enquiry to `to` through FormSubmit, and reports "sent" only when FormSubmit confirms it. */
+export async function sendEnquiry(to: string, enquiry: Enquiry, trap: string): Promise<SendResult> {
+  // Sent as form data, without custom headers, so the browser skips a second, equally slow CORS request.
+  const body = new FormData();
+  body.set("email", enquiry.email); // FormSubmit replies to this address
+  for (const field of fields) {
+    if (field !== "email") body.set(labels[field], enquiry[field] || "Not given");
+  }
+  body.set("_subject", `New project enquiry: ${enquiry.projectType}`);
+  body.set("_template", "table");
+  body.set("_honey", trap);
+
   try {
     const response = await fetch(`https://formsubmit.co/ajax/${to}`, {
       method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({
-        // FormSubmit uses "email" as the reply-to address.
-        email: enquiry.email,
-        ...details,
-        _subject: `New project enquiry: ${enquiry.projectType}`,
-        _template: "table",
-        _honey: trap,
-      }),
-      signal: AbortSignal.timeout(20_000),
+      headers: { accept: "application/json" },
+      body,
+      // FormSubmit can take well over a minute to answer.
+      signal: AbortSignal.timeout(150_000),
     });
     const result = await response.json();
-    return response.ok && String(result.success) === "true";
-  } catch {
-    return false;
+    return response.ok && String(result.success) === "true" ? "sent" : "failed";
+  } catch (error) {
+    // After a timeout the message may still have gone through.
+    return error instanceof DOMException && error.name === "TimeoutError" ? "unconfirmed" : "failed";
   }
 }

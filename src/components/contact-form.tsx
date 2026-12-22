@@ -1,13 +1,13 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { budgetRanges, fields, parseEnquiry, projectTypes, sendEnquiry, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
+import { budgetRanges, fields, parseEnquiry, projectTypes, sendEnquiry, validateEnquiry, type SendResult, type EnquiryErrors, type Field } from "@/lib/enquiry";
 import { contact } from "@/lib/site";
 import { Icon, Label } from "./ui";
 
 const inbox = contact.emails[0];
 
-type Status = "idle" | "sending" | "sent" | "failed";
+type Status = "idle" | "sending" | SendResult;
 
 const input =
   "w-full rounded-[7px] border bg-ink px-[12px] py-[11px] text-[13px]/[20px] text-paper placeholder:text-muted hover:border-signal focus:border-signal max-tab:text-[16px]";
@@ -44,9 +44,9 @@ export function ContactForm() {
 
     setStatus("sending");
     const trap = String(new FormData(form.current!).get("_honey") ?? "");
-    const sent = await sendEnquiry(inbox, enquiry, trap);
-    if (sent) form.current?.reset();
-    setStatus(sent ? "sent" : "failed");
+    const result = await sendEnquiry(inbox, enquiry, trap);
+    if (result === "sent") form.current?.reset();
+    setStatus(result);
   }
 
   const control = (field: Field) => ({
@@ -125,9 +125,11 @@ export function ContactForm() {
         {status === "sending" ? "Sending…" : "Send Message"}
         <Icon name="arrow-dark" w={15} />
       </button>
-      <p role="status" className={`text-[13px]/[20px] empty:hidden ${status === "sent" ? "text-mint" : "text-danger"}`}>
+      <p role="status" className={`text-[13px]/[20px] empty:hidden ${{ idle: "", sending: "text-muted", sent: "text-mint", failed: "text-danger", unconfirmed: "text-danger" }[status]}`}>
+        {status === "sending" && "Sending your message. This can take a minute or two, so please keep this page open."}
         {status === "sent" && "Thanks, your message has been sent."}
         {status === "failed" && `Your message didn’t send. Please try again, or email ${inbox}.`}
+        {status === "unconfirmed" && `We couldn’t confirm that your message was sent. To be sure it arrives, email ${inbox}.`}
       </p>
     </form>
   );

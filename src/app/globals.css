@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* The arrows and shapes used in the design, bundled so no device swaps in an emoji. */
+@font-face {
+  font-family: "Symbols Sans";
+  src: url("/fonts/symbols-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2190, U+2192, U+2197, U+2713;
+}
+@font-face {
+  font-family: "Symbols Mono";
+  src: url("/fonts/symbols-mono.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+203A, U+2190, U+2192, U+2197, U+21B3, U+2713;
+}
+@font-face {
+  font-family: "Symbols Shapes";
+  src: url("/fonts/symbols-shapes.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2318, U+2630, U+25A3, U+25A4, U+25A6, U+25AF, U+25B2, U+25C6-25C8, U+25CF, U+2726;
+}
+@font-face {
+  font-family: "Symbols Extra";
+  src: url("/fonts/symbols-extra.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2303, U+2304, U+269B;
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tab: 700px;
+  --breakpoint-desk: 1200px;
+
+  --color-ink: #100e19;
+  --color-surface: #161426;
+  --color-raised: #242039;
+  --color-line: #343047;
+  --color-paper: #faf9f6;
+  --color-muted: #aaa6bb;
+  --color-signal: #c4b4ff;
+  --color-signal-hover: #d8cdff;
+  --color-mint: #a8f8c0;
+  --color-danger: #ffadb8;
+
+  --font-sans: "Symbols Sans", "Symbols Shapes", "Symbols Extra", var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: "Symbols Mono", "Symbols Shapes", "Symbols Extra", var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    transition: color 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @variant tab {
+    padding-inline: 38px;
+  }
+  @variant desk {
+    padding-inline: 72px;
+  }
+}
+
+/* Type roles: size and line height are set where they are used */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+@utility code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+@layer utilities {
+  @keyframes enter {
+    from {
+      opacity: var(--enter-opacity, 0.16);
+      transform: translateY(var(--enter-y, 7px));
+    }
+  }
+  .enter {
+    animation: enter var(--enter-duration, 340ms) ease-out var(--enter-delay, 0ms) backwards;
+  }
+  .reveal {
+    transition: opacity 260ms ease-out, transform 260ms ease-out;
+  }
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .enter {
+    animation: none;
+  }
+  .reveal,
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

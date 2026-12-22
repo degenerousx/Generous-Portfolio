@@ -1,13 +1,11 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { budgetRanges, fields, parseEnquiry, projectTypes, sendEnquiry, validateEnquiry, type SendResult, type EnquiryErrors, type Field } from "@/lib/enquiry";
+import { budgetRanges, fields, parseEnquiry, projectTypes, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
 import { contact } from "@/lib/site";
 import { Icon, Label } from "./ui";
 
-const inbox = contact.emails[0];
-
-type Status = "idle" | "sending" | SendResult;
+type Status = "idle" | "sending" | "sent" | "unavailable" | "failed";
 
 const input =
   "w-full rounded-[7px] border bg-ink px-[12px] py-[11px] text-[13px]/[20px] text-paper placeholder:text-muted hover:border-signal focus:border-signal max-tab:text-[16px]";
@@ -39,14 +37,28 @@ export function ContactForm() {
     const enquiry = read();
     const found = validateEnquiry(enquiry);
     showErrors(found);
-    setStatus("idle");
     if (Object.keys(found).length) return;
 
     setStatus("sending");
-    const trap = String(new FormData(form.current!).get("_honey") ?? "");
-    const result = await sendEnquiry(inbox, enquiry, trap);
-    if (result === "sent") form.current?.reset();
-    setStatus(result);
+    try {
+      const website = new FormData(form.current!).get("website");
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...enquiry, website }),
+      });
+      if (response.ok) {
+        form.current?.reset();
+        setStatus("sent");
+      } else if (response.status === 422) {
+        setStatus("idle");
+        showErrors((await response.json()).errors);
+      } else {
+        setStatus(response.status === 503 ? "unavailable" : "failed");
+      }
+    } catch {
+      setStatus("failed");
+    }
   }
 
   const control = (field: Field) => ({
@@ -88,8 +100,6 @@ export function ContactForm() {
   return (
     <form
       ref={form}
-      action={`https://formsubmit.co/${inbox}`}
-      method="post"
       noValidate
       onSubmit={submit}
       className="flex min-w-0 flex-1 flex-col gap-[15px] rounded-[12px] border border-line bg-surface px-[16px] py-[17px] tab:px-[23px] tab:py-[22px]"
@@ -115,8 +125,7 @@ export function ContactForm() {
           true,
         )}
       </div>
-      {/* FormSubmit discards anything that fills in this hidden field, which only bots do. */}
-      <input name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute left-[-9999px]" />
       <button
         type="submit"
         aria-disabled={status === "sending"}
@@ -125,11 +134,11 @@ export function ContactForm() {
         {status === "sending" ? "Sending…" : "Send Message"}
         <Icon name="arrow-dark" w={15} />
       </button>
-      <p role="status" className={`text-[13px]/[20px] empty:hidden ${{ idle: "", sending: "text-muted", sent: "text-mint", failed: "text-danger", unconfirmed: "text-danger" }[status]}`}>
-        {status === "sending" && "Sending your message. This can take a minute or two, so please keep this page open."}
+      <p role="status" className={`text-[13px]/[20px] empty:hidden ${status === "sent" ? "text-mint" : "text-danger"}`}>
         {status === "sent" && "Thanks, your message has been sent."}
-        {status === "failed" && `Your message didn’t send. Please try again, or email ${inbox}.`}
-        {status === "unconfirmed" && `We couldn’t confirm that your message was sent. To be sure it arrives, email ${inbox}.`}
+        {status === "unavailable" &&
+          (contact.emails.length ? `This form can’t send messages yet. Please email ${contact.emails[0]}.` : "This form can’t send messages yet. Please try again later.")}
+        {status === "failed" && "Your message didn’t send. Check your connection and try again."}
       </p>
     </form>
   );

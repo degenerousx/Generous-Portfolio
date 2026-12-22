@@ -15,7 +15,15 @@ npm run dev
 
 **Testimonials.** Replace the placeholder in `src/components/testimonials.tsx`. Add more entries and the arrows move between them.
 
-**Contact form.** Enquiries are emailed to the first address in `src/lib/site.ts` through [FormSubmit](https://formsubmit.co). The first message sent from a new address or domain triggers an activation email; click the link in it once to start receiving enquiries.
+**Contact form.** Messages are sent through [Brevo](https://www.brevo.com). Add these environment variables in Vercel, then redeploy:
+
+| Variable | Value |
+| --- | --- |
+| `BREVO_API_KEY` | Your Brevo API key |
+| `CONTACT_FROM_EMAIL` | A sender address verified in Brevo |
+| `CONTACT_TO_EMAIL` | The inbox that receives enquiries |
+
+Until all three are set, the form checks the visitor's input and tells them that messages can't be sent yet.
 
 ## Deployment
 

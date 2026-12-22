@@ -19,7 +19,7 @@ npm run dev
 
 | Variable | Value |
 | --- | --- |
-| `BREVO_API_KEY` | Your Brevo API key |
+| `PORTFOLIO_BREVO_API_KEY` | Your Brevo API key |
 | `CONTACT_FROM_EMAIL` | A sender address verified in Brevo |
 | `CONTACT_TO_EMAIL` | The inbox that receives enquiries |
 

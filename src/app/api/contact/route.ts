@@ -24,16 +24,16 @@ export async function POST(request: Request) {
   const errors = validateEnquiry(enquiry);
   if (Object.keys(errors).length) return Response.json({ error: "invalid", errors }, { status: 422 });
 
-  const { BREVO_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL } = process.env;
-  if (!BREVO_API_KEY || !CONTACT_FROM_EMAIL || !CONTACT_TO_EMAIL) {
-    console.error("Contact form: BREVO_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL must all be set.");
+  const { PORTFOLIO_BREVO_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL } = process.env;
+  if (!PORTFOLIO_BREVO_API_KEY || !CONTACT_FROM_EMAIL || !CONTACT_TO_EMAIL) {
+    console.error("Contact form: PORTFOLIO_BREVO_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL must all be set.");
     return Response.json({ error: "unavailable" }, { status: 503 });
   }
 
   try {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
-      headers: { "api-key": BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+      headers: { "api-key": PORTFOLIO_BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
         sender: { name: "GENEROUS Portfolio", email: CONTACT_FROM_EMAIL },
         to: [{ email: CONTACT_TO_EMAIL }],

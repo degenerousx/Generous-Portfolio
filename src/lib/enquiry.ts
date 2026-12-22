@@ -21,7 +21,8 @@ const maxLength: Record<Field, number> = {
   phone: 40,
   projectType: 60,
   budget: 60,
-  description: 5000,
+  // Longer text can be cut off when it is handed to an email app.
+  description: 1500,
 };
 
 export function parseEnquiry(input: unknown): Enquiry {
@@ -43,4 +44,23 @@ export function validateEnquiry(enquiry: Enquiry): EnquiryErrors {
     if (enquiry[field].length > maxLength[field]) errors[field] = "This is too long. Please shorten it.";
   }
   return errors;
+}
+
+const labels: Record<Field, string> = {
+  name: "Full name",
+  email: "Email address",
+  phone: "Phone number",
+  projectType: "Project type",
+  budget: "Budget range",
+  description: "Project description",
+};
+
+/** A mailto link that opens an email with the enquiry already written. */
+export function enquiryLink(to: string, enquiry: Enquiry) {
+  const subject = `New project enquiry: ${enquiry.projectType}`;
+  const body = fields
+    .filter((field) => enquiry[field])
+    .map((field) => `${labels[field]}: ${enquiry[field].replace(/\r?\n/g, "\r\n")}`)
+    .join("\r\n\r\n");
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

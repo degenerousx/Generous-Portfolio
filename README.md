@@ -15,15 +15,7 @@ npm run dev
 
 **Testimonials.** Replace the placeholder in `src/components/testimonials.tsx`. Add more entries and the arrows move between them.
 
-**Contact form.** Messages are sent through [Brevo](https://www.brevo.com). Add these environment variables in Vercel, then redeploy:
-
-| Variable | Value |
-| --- | --- |
-| `BREVO_API_KEY` | Your Brevo API key |
-| `CONTACT_FROM_EMAIL` | A sender address verified in Brevo |
-| `CONTACT_TO_EMAIL` | The inbox that receives enquiries |
-
-Until all three are set, the form checks the visitor's input and tells them that messages can't be sent yet.
+**Contact form.** Send Message opens the visitor's email app with their enquiry written out, addressed to the first email in `src/lib/site.ts`. The visitor presses send there, so there is no server or API key to set up.
 
 ## Deployment
 

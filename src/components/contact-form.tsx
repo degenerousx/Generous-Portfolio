@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { budgetRanges, fields, parseEnquiry, projectTypes, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
+import { budgetRanges, enquiryLink, fields, parseEnquiry, projectTypes, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
 import { contact } from "@/lib/site";
 import { Icon, Label } from "./ui";
 
-type Status = "idle" | "sending" | "sent" | "unavailable" | "failed";
+const inbox = contact.emails[0];
 
 const input =
   "w-full rounded-[7px] border bg-ink px-[12px] py-[11px] text-[13px]/[20px] text-paper placeholder:text-muted hover:border-signal focus:border-signal max-tab:text-[16px]";
@@ -13,7 +13,7 @@ const input =
 export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [status, setStatus] = useState<Status>("idle");
+  const [opened, setOpened] = useState(false);
 
   const read = () => parseEnquiry(Object.fromEntries(new FormData(form.current!)));
 
@@ -31,34 +31,16 @@ export function ContactForm() {
     setErrors((previous) => ({ ...previous, [field]: validateEnquiry(enquiry)[field] }));
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  /** Opens the visitor's email app with the enquiry written out, ready for them to send. */
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
     const enquiry = read();
     const found = validateEnquiry(enquiry);
     showErrors(found);
+    setOpened(false);
     if (Object.keys(found).length) return;
-
-    setStatus("sending");
-    try {
-      const website = new FormData(form.current!).get("website");
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...enquiry, website }),
-      });
-      if (response.ok) {
-        form.current?.reset();
-        setStatus("sent");
-      } else if (response.status === 422) {
-        setStatus("idle");
-        showErrors((await response.json()).errors);
-      } else {
-        setStatus(response.status === 503 ? "unavailable" : "failed");
-      }
-    } catch {
-      setStatus("failed");
-    }
+    window.location.href = enquiryLink(inbox, enquiry);
+    setOpened(true);
   }
 
   const control = (field: Field) => ({
@@ -100,6 +82,9 @@ export function ContactForm() {
   return (
     <form
       ref={form}
+      action={`mailto:${inbox}`}
+      method="post"
+      encType="text/plain"
       noValidate
       onSubmit={submit}
       className="flex min-w-0 flex-1 flex-col gap-[15px] rounded-[12px] border border-line bg-surface px-[16px] py-[17px] tab:px-[23px] tab:py-[22px]"
@@ -125,20 +110,15 @@ export function ContactForm() {
           true,
         )}
       </div>
-      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute left-[-9999px]" />
       <button
         type="submit"
-        aria-disabled={status === "sending"}
         className="flex w-fit items-center gap-[9px] rounded-[8px] border border-signal bg-signal px-[15px] py-[11px] text-[13px]/[20px] font-semibold text-ink hover:bg-[#ddd2ff]"
       >
-        {status === "sending" ? "Sending…" : "Send Message"}
+        Send Message
         <Icon name="arrow-dark" w={15} />
       </button>
-      <p role="status" className={`text-[13px]/[20px] empty:hidden ${status === "sent" ? "text-mint" : "text-danger"}`}>
-        {status === "sent" && "Thanks, your message has been sent."}
-        {status === "unavailable" &&
-          (contact.emails.length ? `This form can’t send messages yet. Please email ${contact.emails[0]}.` : "This form can’t send messages yet. Please try again later.")}
-        {status === "failed" && "Your message didn’t send. Check your connection and try again."}
+      <p role="status" className="text-[13px]/[20px] text-mint empty:hidden">
+        {opened && `Your email app should open with your message ready. Press send there to finish. If nothing opened, email ${inbox}.`}
       </p>
     </form>
   );

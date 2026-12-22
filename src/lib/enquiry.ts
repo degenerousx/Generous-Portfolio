@@ -21,8 +21,7 @@ const maxLength: Record<Field, number> = {
   phone: 40,
   projectType: 60,
   budget: 60,
-  // Longer text can be cut off when it is handed to an email app.
-  description: 1500,
+  description: 5000,
 };
 
 export function parseEnquiry(input: unknown): Enquiry {
@@ -46,7 +45,7 @@ export function validateEnquiry(enquiry: Enquiry): EnquiryErrors {
   return errors;
 }
 
-const labels: Record<Field, string> = {
+const labels = {
   name: "Full name",
   email: "Email address",
   phone: "Phone number",
@@ -55,12 +54,28 @@ const labels: Record<Field, string> = {
   description: "Project description",
 };
 
-/** A mailto link that opens an email with the enquiry already written. */
-export function enquiryLink(to: string, enquiry: Enquiry) {
-  const subject = `New project enquiry: ${enquiry.projectType}`;
-  const body = fields
-    .filter((field) => enquiry[field])
-    .map((field) => `${labels[field]}: ${enquiry[field].replace(/\r?\n/g, "\r\n")}`)
-    .join("\r\n\r\n");
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+/** Emails the enquiry to `to` through FormSubmit. Returns true only when FormSubmit confirms it. */
+export async function sendEnquiry(to: string, enquiry: Enquiry, trap: string) {
+  const details = Object.fromEntries(
+    fields.filter((field) => field !== "email").map((field) => [labels[field], enquiry[field] || "Not given"]),
+  );
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${to}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        // FormSubmit uses "email" as the reply-to address.
+        email: enquiry.email,
+        ...details,
+        _subject: `New project enquiry: ${enquiry.projectType}`,
+        _template: "table",
+        _honey: trap,
+      }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    const result = await response.json();
+    return response.ok && String(result.success) === "true";
+  } catch {
+    return false;
+  }
 }

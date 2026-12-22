@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { budgetRanges, enquiryLink, fields, parseEnquiry, projectTypes, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
+import { budgetRanges, fields, parseEnquiry, projectTypes, sendEnquiry, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
 import { contact } from "@/lib/site";
 import { Icon, Label } from "./ui";
 
 const inbox = contact.emails[0];
+
+type Status = "idle" | "sending" | "sent" | "failed";
 
 const input =
   "w-full rounded-[7px] border bg-ink px-[12px] py-[11px] text-[13px]/[20px] text-paper placeholder:text-muted hover:border-signal focus:border-signal max-tab:text-[16px]";
@@ -13,7 +15,7 @@ const input =
 export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
   const read = () => parseEnquiry(Object.fromEntries(new FormData(form.current!)));
 
@@ -31,16 +33,20 @@ export function ContactForm() {
     setErrors((previous) => ({ ...previous, [field]: validateEnquiry(enquiry)[field] }));
   }
 
-  /** Opens the visitor's email app with the enquiry written out, ready for them to send. */
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
     const enquiry = read();
     const found = validateEnquiry(enquiry);
     showErrors(found);
-    setOpened(false);
+    setStatus("idle");
     if (Object.keys(found).length) return;
-    window.location.href = enquiryLink(inbox, enquiry);
-    setOpened(true);
+
+    setStatus("sending");
+    const trap = String(new FormData(form.current!).get("_honey") ?? "");
+    const sent = await sendEnquiry(inbox, enquiry, trap);
+    if (sent) form.current?.reset();
+    setStatus(sent ? "sent" : "failed");
   }
 
   const control = (field: Field) => ({
@@ -82,9 +88,8 @@ export function ContactForm() {
   return (
     <form
       ref={form}
-      action={`mailto:${inbox}`}
+      action={`https://formsubmit.co/${inbox}`}
       method="post"
-      encType="text/plain"
       noValidate
       onSubmit={submit}
       className="flex min-w-0 flex-1 flex-col gap-[15px] rounded-[12px] border border-line bg-surface px-[16px] py-[17px] tab:px-[23px] tab:py-[22px]"
@@ -110,15 +115,19 @@ export function ContactForm() {
           true,
         )}
       </div>
+      {/* FormSubmit discards anything that fills in this hidden field, which only bots do. */}
+      <input name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <button
         type="submit"
+        aria-disabled={status === "sending"}
         className="flex w-fit items-center gap-[9px] rounded-[8px] border border-signal bg-signal px-[15px] py-[11px] text-[13px]/[20px] font-semibold text-ink hover:bg-[#ddd2ff]"
       >
-        Send Message
+        {status === "sending" ? "Sending…" : "Send Message"}
         <Icon name="arrow-dark" w={15} />
       </button>
-      <p role="status" className="text-[13px]/[20px] text-mint empty:hidden">
-        {opened && `Your email app should open with your message ready. Press send there to finish. If nothing opened, email ${inbox}.`}
+      <p role="status" className={`text-[13px]/[20px] empty:hidden ${status === "sent" ? "text-mint" : "text-danger"}`}>
+        {status === "sent" && "Thanks, your message has been sent."}
+        {status === "failed" && `Your message didn’t send. Please try again, or email ${inbox}.`}
       </p>
     </form>
   );

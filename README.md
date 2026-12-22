@@ -15,7 +15,7 @@ npm run dev
 
 **Testimonials.** Replace the placeholder in `src/components/testimonials.tsx`. Add more entries and the arrows move between them.
 
-**Contact form.** Send Message opens the visitor's email app with their enquiry written out, addressed to the first email in `src/lib/site.ts`. The visitor presses send there, so there is no server or API key to set up.
+**Contact form.** Enquiries are emailed to the first address in `src/lib/site.ts` through [FormSubmit](https://formsubmit.co). The first message sent from a new address or domain triggers an activation email; click the link in it once to start receiving enquiries.
 
 ## Deployment
 

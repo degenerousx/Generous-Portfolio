@@ -11,7 +11,12 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  { icon: "mail", title: "Email", detail: contact.email || "Email address placeholder", href: links.email },
+  ...(contact.emails.length ? contact.emails : [""]).map((email) => ({
+    icon: "mail",
+    title: "Email",
+    detail: email || "Email address placeholder",
+    href: email && `mailto:${email}`,
+  })),
   { icon: "phone", title: "WhatsApp", detail: contact.whatsapp || "Contact number placeholder", href: links.whatsapp },
   { icon: "links", title: "LinkedIn", detail: contact.linkedin ? "View profile" : "Profile link placeholder", href: links.linkedin },
   { icon: "code-lg", title: "GitHub", detail: contact.github ? "View profile" : "Profile link placeholder", href: links.github },
@@ -45,7 +50,7 @@ export default function Contact() {
             <p className="text-[14px]/[21px] text-muted">Use your preferred channel to share a question or quick project outline.</p>
             <Rule />
             {channels.map((channel) => (
-              <MaybeLink key={channel.title} href={channel.href} className="group flex items-center gap-[10px]">
+              <MaybeLink key={channel.title + channel.detail} href={channel.href} className="group flex items-center gap-[10px]">
                 <Icon name={channel.icon} w={18} />
                 <span className="flex min-w-0 flex-1 flex-col gap-px">
                   <span className="text-[13px]/[20px] font-semibold group-[a]:group-hover:text-signal">{channel.title}</span>

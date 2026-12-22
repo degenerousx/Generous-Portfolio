@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { contact, links, nav } from "@/lib/site";
-import { Brand, ButtonLink, Icon, Label, MaybeLink, Rule } from "./ui";
+import { links, nav } from "@/lib/site";
+import { Brand, ButtonLink, EmailLinks, Icon, Label, MaybeLink, Rule } from "./ui";
 
 type Item = { label: string; href: string };
 
@@ -46,7 +46,7 @@ export function HomeFooter() {
             <p className="display text-[18px]/[19px] tab:text-[21px]/[22px]">I Turn Ideas Into Functional Digital Products.</p>
             <p className="text-[13px]/[20px] text-muted">Web Developer | Web Application Developer | Mobile App Developer</p>
             <p className="code text-[11px]/[15px] tracking-[0.02em] text-muted tab:text-[12px]/[17px]">
-              <MaybeLink href={links.email}>Email: {contact.email || "[Your email address]"}</MaybeLink>
+              <EmailLinks prefix="Email: " placeholder="Email: [Your email address]" />
             </p>
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-[18px] tab:flex-row tab:gap-[16px]">
@@ -86,7 +86,7 @@ export function PageFooter() {
             <Brand className="text-[22.986px]" />
             <p className="text-[14px]/[21px] text-muted">I turn ideas into functional digital products.</p>
             <p className="text-[12px]/[18px] text-signal">
-              <MaybeLink href={links.email}>{contact.email || "Email address placeholder"}</MaybeLink>
+              <EmailLinks placeholder="Email address placeholder" className="hover:text-signal-hover" />
             </p>
           </div>
           <div className="flex min-w-0 flex-1 gap-[12px] text-[12px]/[18px] tab:gap-[20px]">

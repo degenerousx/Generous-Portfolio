@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { contact } from "@/lib/site";
 
 /** An exported Figma icon, always drawn at the size it was exported at. */
 export function Icon({ name, w, h = w, className = "" }: { name: string; w: number; h?: number; className?: string }) {
@@ -27,6 +28,19 @@ export function MaybeLink({ href, className = "", children }: { href: string; cl
       {children}
     </a>
   );
+}
+
+/** Every contact address on its own line, or the design's placeholder while there are none. */
+export function EmailLinks({ prefix = "", placeholder, className }: { prefix?: string; placeholder: string; className?: string }) {
+  if (!contact.emails.length) return <>{placeholder}</>;
+  return contact.emails.map((email, index) => (
+    <span key={email} className="block whitespace-pre">
+      {index ? " ".repeat(prefix.length) : prefix}
+      <MaybeLink href={`mailto:${email}`} className={className}>
+        {email}
+      </MaybeLink>
+    </span>
+  ));
 }
 
 const buttonStyles = {

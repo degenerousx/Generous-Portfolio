@@ -3,16 +3,17 @@
  * placeholders into working links; anything left empty stays as placeholder text.
  */
 export const contact = {
-  email: "",
+  /** The first address is the main one, used by the "Email" link on Home */
+  emails: ["degengee@gmail.com", "generous9ja@gmail.com"] as string[],
   /** International format, for example "+234 800 000 0000" */
-  whatsapp: "",
+  whatsapp: "+234 706 664 0224",
   /** Full profile URLs */
-  linkedin: "",
-  github: "",
+  linkedin: "https://www.linkedin.com/in/semilore-victor-474855295",
+  github: "https://github.com/degenerousx",
 };
 
 export const links = {
-  email: contact.email ? `mailto:${contact.email}` : "",
+  email: contact.emails.length ? `mailto:${contact.emails[0]}` : "",
   whatsapp: contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}` : "",
   linkedin: contact.linkedin,
   github: contact.github,

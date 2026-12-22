@@ -137,7 +137,7 @@ export function ContactForm() {
       <p role="status" className={`text-[13px]/[20px] empty:hidden ${status === "sent" ? "text-mint" : "text-danger"}`}>
         {status === "sent" && "Thanks, your message has been sent."}
         {status === "unavailable" &&
-          (contact.email ? `This form can’t send messages yet. Please email ${contact.email}.` : "This form can’t send messages yet. Please try again later.")}
+          (contact.emails.length ? `This form can’t send messages yet. Please email ${contact.emails[0]}.` : "This form can’t send messages yet. Please try again later.")}
         {status === "failed" && "Your message didn’t send. Check your connection and try again."}
       </p>
     </form>

@@ -4,9 +4,9 @@ import { HomeFooter } from "@/components/footers";
 import { Header } from "@/components/header";
 import { Reveal } from "@/components/reveal";
 import { Testimonials } from "@/components/testimonials";
-import { ButtonLink, CornerTerminal, Icon, MaybeLink, Phone, Rule } from "@/components/ui";
+import { ButtonLink, CornerTerminal, EmailLinks, Icon, MaybeLink, Phone, Rule } from "@/components/ui";
 import { Workspace } from "@/components/workspace";
-import { contact, GENEROUS9JA_URL, links } from "@/lib/site";
+import { GENEROUS9JA_URL, links } from "@/lib/site";
 
 const services = [
   ["Website Design & Development", "Responsive, professional websites for businesses, individuals, and organisations."],
@@ -321,9 +321,7 @@ export default function Home() {
                 Start an Enquiry ↗
               </ButtonLink>
               <p className="code text-[12px]/[17px] tracking-[0.02em]">
-                <MaybeLink href={links.email} className="hover:text-[#38245e]">
-                  Email: {contact.email || "[Your email address]"}
-                </MaybeLink>
+                <EmailLinks prefix="Email: " placeholder="Email: [Your email address]" className="hover:text-[#38245e]" />
               </p>
               <div className="flex gap-[13px] text-[11px]/[17px] font-semibold text-[#2f204a] tab:text-[12px]/[19px]">
                 <MaybeLink href={links.whatsapp} className="hover:text-ink">

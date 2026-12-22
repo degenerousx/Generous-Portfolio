@@ -9,9 +9,9 @@ npm install
 npm run dev
 ```
 
-## Add your details
+## Update your details
 
-**Contact links.** Set your email, WhatsApp number, LinkedIn, and GitHub in `src/lib/site.ts`. Until a value is set, the site shows the design's placeholder text and no link.
+**Contact links.** Change the email addresses, WhatsApp number, LinkedIn, and GitHub in `src/lib/site.ts`. If a value is empty, the site shows the design's placeholder text and no link.
 
 **Testimonials.** Replace the placeholder in `src/components/testimonials.tsx`. Add more entries and the arrows move between them.
 

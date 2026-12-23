@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { budgetRanges, fields, parseEnquiry, projectTypes, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
+import { budgetRanges, fields, parseEnquiry, projectTypes, startingPrice, validateEnquiry, type EnquiryErrors, type Field } from "@/lib/enquiry";
 import { contact } from "@/lib/site";
 import { Icon, Label } from "./ui";
 
@@ -65,7 +65,7 @@ export function ContactForm() {
     id: field,
     name: field,
     "aria-invalid": Boolean(errors[field]),
-    "aria-describedby": errors[field] ? `${field}-error` : undefined,
+    "aria-describedby": [errors[field] && `${field}-error`, field === "budget" && "budget-note"].filter(Boolean).join(" ") || undefined,
     onBlur: () => check(field, true),
     onChange: () => check(field, false),
   });
@@ -112,7 +112,17 @@ export function ContactForm() {
         {field("email", "Email Address", <input {...control("email")} required type="email" autoComplete="email" placeholder="e.g. jane@example.com" className={`h-[44px] ${input} ${border("email")}`} />)}
         {field("phone", "Phone Number", <input {...control("phone")} type="tel" autoComplete="tel" placeholder="e.g. +234 …" className={`h-[44px] ${input} ${border("phone")}`} />)}
         {field("projectType", "Project Type", select("projectType", "Select a project type", projectTypes))}
-        {field("budget", "Budget Range", select("budget", "Select a budget range", budgetRanges), true)}
+        {field(
+          "budget",
+          "Budget Range",
+          <>
+            {select("budget", "Select a budget range", budgetRanges)}
+            <p id="budget-note" className="text-[12px]/[18px] text-muted">
+              Projects start at {startingPrice}. The final cost depends on the scope and complexity of the project.
+            </p>
+          </>,
+          true,
+        )}
         {field(
           "description",
           "Project Description",

@@ -9,6 +9,13 @@
   unicode-range: U+2190, U+2192, U+2197, U+2713;
 }
 @font-face {
+  font-family: "Symbols Sans";
+  src: url("/fonts/naira.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+20A6;
+}
+@font-face {
   font-family: "Symbols Mono";
   src: url("/fonts/symbols-mono.woff2") format("woff2");
   font-weight: 500;

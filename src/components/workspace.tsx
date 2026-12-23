@@ -43,15 +43,14 @@ export function Workspace() {
         [ 01 / WORKSPACE ]
       </p>
 
-      {/* Portrait placeholder */}
-      <div className="absolute top-[37px] right-[13px] h-[78px] w-[76px] rounded-[12px] border border-[#655783] bg-[#2e254b] tab:top-[44px] tab:right-[22px] tab:h-[108px] tab:w-[106px]">
-        <div className="absolute top-[12px] left-[22.6px] size-[40px] origin-top-left scale-[0.72] tab:top-[22px] tab:left-[32px] tab:scale-100">
-          <Icon name="profile" w={25.5} h={27.8333} className="absolute top-[6.6px] left-[7.25px]" />
-        </div>
-        <p className="code absolute inset-x-0 top-[56px] text-center text-[8px]/[11px] tracking-[0.03em] text-signal tab:top-[80px] tab:text-[10px]/[14px]">
-          PORTRAIT
-        </p>
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/portrait.webp"
+        alt="Illustrated portrait of GENEROUS"
+        width={265}
+        height={270}
+        className="absolute top-[37px] right-[13px] h-[78px] w-[76px] rounded-[12px] border border-[#655783] object-cover tab:top-[44px] tab:right-[22px] tab:h-[108px] tab:w-[106px]"
+      />
 
       {/* Editor window */}
       <div

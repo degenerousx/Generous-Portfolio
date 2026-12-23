@@ -8,7 +8,8 @@ export const projectTypes = [
   "Custom Software Development",
 ];
 
-export const budgetRanges = ["Small project", "Medium project", "Large project", "Not sure yet"];
+export const startingPrice = "₦350,000";
+export const budgetRanges = [`Around ${startingPrice}`, `Above ${startingPrice}`, "Not sure yet"];
 
 export const fields = ["name", "email", "phone", "projectType", "budget", "description"] as const;
 export type Field = (typeof fields)[number];
